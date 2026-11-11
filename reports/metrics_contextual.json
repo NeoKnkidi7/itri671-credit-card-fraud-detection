@@ -1,0 +1,90 @@
+{
+  "experiment": "contextual_feature_benchmark",
+  "dataset": "data\\raw\\creditcard.csv",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 10,
+  "preprocessing": {
+    "duplicates_removed": false,
+    "missing_values_removed": true,
+    "contextual_features_added": true,
+    "original_benchmark_features": true,
+    "smote_inside_pipeline": true
+  },
+  "profile": {
+    "rows": 284807,
+    "columns": 31,
+    "missing_values": 0,
+    "duplicates": 1081,
+    "fraud_count": 492,
+    "fraud_rate": 0.001727485630620034
+  },
+  "models": {
+    "random_forest": {
+      "accuracy": 0.9983146659176293,
+      "precision": 0.5058139534883721,
+      "recall": 0.8877551020408163,
+      "f1": 0.6444444444444445,
+      "roc_auc": 0.9838316340886383,
+      "confusion_matrix": [
+        [
+          56779,
+          85
+        ],
+        [
+          11,
+          87
+        ]
+      ]
+    },
+    "xgboost": {
+      "accuracy": 0.9983497770443454,
+      "precision": 0.5120481927710844,
+      "recall": 0.8673469387755102,
+      "f1": 0.6439393939393939,
+      "roc_auc": 0.9830546280132763,
+      "confusion_matrix": [
+        [
+          56783,
+          81
+        ],
+        [
+          13,
+          85
+        ]
+      ]
+    }
+  },
+  "cv_f1": {
+    "random_forest": [
+      0.7391304347826086,
+      0.7010309278350515,
+      0.673469387755102,
+      0.6888888888888889,
+      0.7111111111111111,
+      0.6526315789473685,
+      0.7578947368421053,
+      0.7346938775510204,
+      0.7021276595744681,
+      0.7111111111111111
+    ],
+    "xgboost": [
+      0.7291666666666666,
+      0.6868686868686869,
+      0.7529411764705882,
+      0.6666666666666666,
+      0.64,
+      0.6470588235294118,
+      0.6601941747572816,
+      0.6545454545454545,
+      0.6530612244897959,
+      0.7191011235955056
+    ]
+  },
+  "paired_t_test_f1": {
+    "t_statistic": 1.61589827817881,
+    "p_value": 0.14057223112422268,
+    "alpha": 0.05,
+    "significant": false
+  }
+}

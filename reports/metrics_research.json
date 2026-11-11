@@ -1,0 +1,96 @@
+{
+  "experiment": "primary_research_benchmark",
+  "dataset": "C:\\Users\\45979\\Documents\\Modules NQF Level 8 (Honours) VC N.K NKIDI\\ITRI671 Research Report\\Project\\credit_card_fraud_detection_codebase\\data\\raw\\creditcard.csv",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 10,
+  "preprocessing": {
+    "duplicates_removed": false,
+    "missing_values_removed": true,
+    "contextual_features_added": false,
+    "original_benchmark_features": true,
+    "feature_count": 30,
+    "smote_inside_pipeline": true
+  },
+  "profile": {
+    "rows": 284807,
+    "columns": 31,
+    "missing_values": 0,
+    "duplicates": 1081,
+    "fraud_count": 492,
+    "fraud_rate": 0.001727485630620034
+  },
+  "models": {
+    "random_forest": {
+      "accuracy": 0.9984024437344194,
+      "precision": 0.5209580838323353,
+      "recall": 0.8877551020408163,
+      "f1": 0.6566037735849056,
+      "roc_auc": 0.9782602493023096,
+      "confusion_matrix": [
+        [
+          56784,
+          80
+        ],
+        [
+          11,
+          87
+        ]
+      ]
+    },
+    "xgboost": {
+      "accuracy": 0.9983146659176293,
+      "precision": 0.5058823529411764,
+      "recall": 0.8775510204081632,
+      "f1": 0.6417910447761194,
+      "roc_auc": 0.9835569005317377,
+      "confusion_matrix": [
+        [
+          56780,
+          84
+        ],
+        [
+          12,
+          86
+        ]
+      ]
+    }
+  },
+  "cv_f1": {
+    "random_forest": [
+      0.7391304347826086,
+      0.6732673267326733,
+      0.6666666666666666,
+      0.6888888888888889,
+      0.6966292134831461,
+      0.6458333333333334,
+      0.7578947368421053,
+      0.6990291262135923,
+      0.7272727272727273,
+      0.7415730337078652
+    ],
+    "xgboost": [
+      0.68,
+      0.6732673267326733,
+      0.6888888888888889,
+      0.6966292134831461,
+      0.6464646464646465,
+      0.6597938144329897,
+      0.6355140186915887,
+      0.6545454545454545,
+      0.6736842105263158,
+      0.7333333333333333
+    ]
+  },
+  "paired_t_test_f1": {
+    "t_statistic": 2.078797003644297,
+    "p_value": 0.06739646385398763,
+    "alpha": 0.05,
+    "significant": false
+  },
+  "best_model": {
+    "name": "random_forest",
+    "selection_metric": "test_f1",
+    "f1": 0.6566037735849056
+  }
+}
